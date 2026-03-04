@@ -1,0 +1,126 @@
+:root {
+  --bg: #f0f2f5;
+  --panel-bg: #ffffff;
+  --shadow: rgba(0, 0, 0, 0.1);
+  --primary: #1976d2;
+  --primary-hover: #1565c0;
+  --ok: #2e7d32;
+  --danger: #c62828;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  margin: 0;
+  padding: 20px;
+  background-color: var(--bg);
+}
+
+#map {
+  height: 550px;
+  width: 100%;
+  border: 2px solid #ccc;
+  border-radius: 8px;
+  cursor: crosshair;
+}
+
+.panel {
+  background: var(--panel-bg);
+  padding: 15px;
+  border-radius: 8px;
+  margin-bottom: 15px;
+  box-shadow: 0 4px 6px var(--shadow);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+
+.panel__right {
+  min-width: 340px;
+}
+
+.panel__title {
+  margin: 0 0 5px 0;
+}
+
+.panel__subtitle {
+  margin: 0;
+  color: #555;
+}
+
+.panel__mission {
+  margin: 10px 0 0 0;
+}
+
+.estado {
+  font-size: 1.1em;
+  margin-bottom: 6px;
+}
+
+.resumen {
+  font-size: 1.1em;
+  font-weight: bold;
+  color: var(--ok);
+  margin-bottom: 10px;
+}
+
+.drones-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.drone-card {
+  border: 2px solid #ddd;
+  border-radius: 8px;
+  padding: 8px;
+  background: #fafafa;
+}
+
+.drone-card__title {
+  font-weight: bold;
+  margin-bottom: 4px;
+}
+
+.drone-card__line {
+  font-size: 0.9em;
+  color: #333;
+}
+
+.actions {
+  display: flex;
+  gap: 8px;
+}
+
+button {
+  background: var(--primary);
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 1em;
+}
+
+button:hover {
+  background: var(--primary-hover);
+}
+
+#btnLimpiar {
+  background: #5f6368;
+}
+
+#btnLimpiar:hover {
+  background: #4a4e52;
+}
+
+/* Etiqueta para mostrar el peso en el mapa */
+.peso-label {
+  background: white;
+  padding: 2px 5px;
+  border: 1px solid black;
+  border-radius: 10px;
+  font-weight: bold;
+  font-size: 12px;
+}

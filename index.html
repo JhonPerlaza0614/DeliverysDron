@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Simulador - Operación Enjambre</title>
+
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <!-- Estilos propios -->
+  <link rel="stylesheet" href="./assets/css/styles.css" />
+</head>
+
+<body>
+  <div class="panel">
+    <div class="panel__left">
+      <h2 class="panel__title">Simulador de Ruteo de Drones</h2>
+      <p class="panel__subtitle">
+        <strong>Algoritmo:</strong> Goloso (vecino más cercano con retorno seguro al depósito).
+      </p>
+      <p class="panel__mission">
+        <strong>Misión:</strong> Cubrir 150 puntos de entrega desde el Centro de Mando con 3 drones.
+      </p>
+    </div>
+
+    <div class="panel__right">
+      <div class="estado" id="estadoAccion">Listo para calcular rutas.</div>
+      <div class="resumen" id="resumenCobertura">Cobertura: 0 / 150</div>
+      <div class="drones-grid">
+        <div class="drone-card" id="drone1">
+          <div class="drone-card__title">Drone 1</div>
+          <div class="drone-card__line">Batería: <span data-field="bateria">100</span>%</div>
+          <div class="drone-card__line">Entregas: <span data-field="entregas">0</span></div>
+          <div class="drone-card__line">Distancia: <span data-field="distancia">0.0</span> cuadras</div>
+        </div>
+        <div class="drone-card" id="drone2">
+          <div class="drone-card__title">Drone 2</div>
+          <div class="drone-card__line">Batería: <span data-field="bateria">100</span>%</div>
+          <div class="drone-card__line">Entregas: <span data-field="entregas">0</span></div>
+          <div class="drone-card__line">Distancia: <span data-field="distancia">0.0</span> cuadras</div>
+        </div>
+        <div class="drone-card" id="drone3">
+          <div class="drone-card__title">Drone 3</div>
+          <div class="drone-card__line">Batería: <span data-field="bateria">100</span>%</div>
+          <div class="drone-card__line">Entregas: <span data-field="entregas">0</span></div>
+          <div class="drone-card__line">Distancia: <span data-field="distancia">0.0</span> cuadras</div>
+        </div>
+      </div>
+      <div class="actions">
+        <button id="btnCalcular" type="button">Calcular Rutas Óptimas</button>
+        <button id="btnLimpiar" type="button">Limpiar Rutas</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="map"></div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+  <!-- Código propio (separado por responsabilidades) -->
+  <script src="./src/data/nodos-data.js"></script>
+  <script src="./src/core/config.js"></script>
+  <script src="./src/core/state.js"></script>
+  <script src="./src/core/graph.js"></script>
+  <script src="./src/ui/ui.js"></script>
+  <script src="./src/map/map.js"></script>
+  <script src="./src/app.js"></script>
+</body>
+</html>
